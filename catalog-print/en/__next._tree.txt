@@ -89,4 +89,4 @@
 :HL["/img/var/portada-fillers.webp","image"]
 :HL["/img/var/portada-follajes.webp","image"]
 :HL["/img/var/portada-eucaliptos.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":0,"slots":{"children":{"name":"(catalogo)","param":null,"prefetchHints":16,"slots":{"children":{"name":"catalog-print","param":null,"prefetchHints":0,"slots":{"children":{"name":"lang","param":{"type":"d","key":"en","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"46ResD6_45MfH3_P7svhr"}
+0:{"tree":{"name":"","param":null,"prefetchHints":0,"slots":{"children":{"name":"(catalogo)","param":null,"prefetchHints":16,"slots":{"children":{"name":"catalog-print","param":null,"prefetchHints":0,"slots":{"children":{"name":"lang","param":{"type":"d","key":"en","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"2TVzQmsTYQ1HtAN_IkhO2"}
