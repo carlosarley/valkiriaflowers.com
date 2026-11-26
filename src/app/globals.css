@@ -1,0 +1,868 @@
+@import "tailwindcss";
+
+/*
+  Valkiria Flowers — "Ala de pétalos".
+  Una valkiria cruza el cielo; estas flores también: se exportan al mundo.
+  Movimiento: fotos que se abren en abanico como un ala, una ruta de vuelo que se dibuja,
+  un año de temporadas que avanza de lado, palabras que brotan como tallos.
+  Paleta: verde bosque + rojo rosa + crema. Todo redondeado. Respeta prefers-reduced-motion.
+*/
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-serif);
+  --color-bosque: var(--bosque);
+  --color-bosque-2: var(--bosque-2);
+  --color-musgo: var(--musgo);
+  --color-salvia: var(--salvia);
+  --color-rosa: var(--rosa);
+  --color-rosa-claro: var(--rosa-claro);
+  --color-crema: var(--crema);
+  --color-lino: var(--lino);
+  --color-tinta: var(--tinta);
+  --color-piedra: var(--piedra);
+}
+
+:root {
+  --bosque: #0f3a2e;
+  --bosque-2: #174c3c;
+  --musgo: #4f7a5c;
+  --salvia: #cfe0d2;
+  --rosa: #c8243b;
+  --rosa-claro: #f6d5d9;
+  --crema: #fbf6ef;
+  --lino: #f1e8dc;
+  --tinta: #18231e;
+  --piedra: #56625b;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --header-h: 4.75rem;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--crema);
+    color: var(--tinta);
+    font-family: var(--font-body), system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 500;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  p, li {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--rosa);
+    color: var(--crema);
+  }
+  :focus-visible {
+    outline: 2px solid var(--rosa);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  a, button, summary {
+    touch-action: manipulation;
+  }
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .shell { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .shell { padding-inline: 2rem; }
+  }
+
+  /* Sección oscura (verde bosque). */
+  .bosque {
+    background: var(--bosque);
+    color: var(--crema);
+  }
+  .bosque ::selection {
+    background: var(--crema);
+    color: var(--bosque);
+  }
+
+  .titulo {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 450;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .acento {
+    font-style: italic;
+    color: var(--rosa);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+  .bosque .acento {
+    color: var(--rosa-claro);
+  }
+
+  /* Etiqueta en cápsula con un pétalo. */
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.95rem 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: var(--salvia);
+    color: var(--bosque);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .etiqueta::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px 999px 999px 0;
+    background: var(--rosa);
+    rotate: -45deg;
+  }
+  .bosque .etiqueta {
+    background: rgb(255 255 255 / 0.1);
+    color: var(--crema);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.1;
+    transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out), box-shadow 300ms var(--ease-out);
+  }
+  .btn svg {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    transition: transform 200ms var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-rosa {
+    background: var(--rosa);
+    color: #fff;
+  }
+  .btn-bosque {
+    background: var(--bosque);
+    color: var(--crema);
+  }
+  .btn-linea {
+    border: 1.5px solid rgb(15 58 46 / 0.25);
+    color: var(--bosque);
+  }
+  .bosque .btn-linea {
+    border-color: rgb(251 246 239 / 0.35);
+    color: var(--crema);
+  }
+  .btn-crema {
+    background: var(--crema);
+    color: var(--bosque);
+  }
+
+  .tarjeta {
+    border-radius: 2rem;
+    background: #fff;
+    box-shadow: 0 1px 0 rgb(15 58 46 / 0.06), 0 20px 50px -30px rgb(15 58 46 / 0.35);
+  }
+
+  .foto {
+    border-radius: 2rem;
+    overflow: hidden;
+  }
+  .foto img {
+    transition: scale 800ms var(--ease-out);
+  }
+
+  /* ---------- Ala de pétalos (hero) ---------- */
+  .ala {
+    position: relative;
+    aspect-ratio: 1 / 0.82;
+  }
+  .pluma {
+    --giro: 0deg;
+    position: absolute;
+    left: 50%;
+    bottom: 2%;
+    width: 36%;
+    aspect-ratio: 3 / 4;
+    margin-left: -18%;
+    border-radius: 999px 999px 1.75rem 1.75rem;
+    overflow: hidden;
+    transform-origin: 50% 150%;
+    rotate: var(--giro);
+    box-shadow: 0 30px 60px -30px rgb(15 58 46 / 0.55);
+    border: 5px solid var(--crema);
+    transition: translate 400ms var(--ease-out);
+  }
+  .pluma img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pluma:nth-child(1) { --giro: -30deg; z-index: 1; }
+  .pluma:nth-child(2) { --giro: -15deg; z-index: 2; }
+  .pluma:nth-child(3) { --giro: 0deg; z-index: 5; }
+  .pluma:nth-child(4) { --giro: 15deg; z-index: 2; }
+  .pluma:nth-child(5) { --giro: 30deg; z-index: 1; }
+  @media (max-width: 639px) {
+    .pluma:nth-child(1) { --giro: -24deg; }
+    .pluma:nth-child(2) { --giro: -12deg; }
+    .pluma:nth-child(4) { --giro: 12deg; }
+    .pluma:nth-child(5) { --giro: 24deg; }
+    .pluma { border-width: 3px; }
+  }
+
+  /* ---------- Temporadas: el año avanza de lado ---------- */
+  .temporadas-pista {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: 1rem;
+    padding-bottom: 0.5rem;
+  }
+  .temporadas-pista::-webkit-scrollbar {
+    display: none;
+  }
+  .temporadas-pista > * {
+    scroll-snap-align: center;
+    flex: none;
+  }
+
+  /* Línea de proceso que se dibuja. */
+  .linea-proceso {
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--musgo) 0 10px, transparent 10px 18px);
+    transform-origin: left;
+  }
+
+  .prosa {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--piedra);
+  }
+  .prosa > * + * {
+    margin-top: 1em;
+  }
+  .prosa h2 {
+    margin-top: 2em;
+    font-size: 1.8rem;
+    color: var(--tinta);
+  }
+  .prosa ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prosa a {
+    color: var(--rosa);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cabecera {
+    background: rgb(251 246 239 / 0.82);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom: 1px solid rgb(15 58 46 / 0.08);
+  }
+}
+
+/* ---------- Puntero fino ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .btn-rosa:hover {
+    background: #a91c30;
+    box-shadow: 0 14px 30px -14px rgb(200 36 59 / 0.7);
+  }
+  .btn-bosque:hover {
+    background: var(--bosque-2);
+  }
+  .btn-linea:hover {
+    border-color: var(--bosque);
+    background: rgb(15 58 46 / 0.04);
+  }
+  .bosque .btn-linea:hover {
+    border-color: var(--crema);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .btn:hover svg:last-child:not(:first-child) {
+    transform: translateX(3px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .foto:hover img,
+  .tarjeta:hover .foto img {
+    scale: 1.06;
+  }
+  .pluma:hover {
+    translate: 0 -14px;
+  }
+  .levita {
+    transition: translate 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+  }
+  .levita:hover {
+    translate: 0 -6px;
+    box-shadow: 0 1px 0 rgb(15 58 46 / 0.06), 0 30px 60px -30px rgb(15 58 46 / 0.45);
+  }
+}
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* El ala se despliega al cargar. */
+  /* El ala se despliega al cargar (después del telón de la intro, si la hubo). */
+  .pluma {
+    --d: 100ms;
+    animation: desplegar 1300ms var(--ease-out) calc(var(--retraso, 0ms) + var(--d)) backwards;
+  }
+  .pluma:nth-child(2), .pluma:nth-child(4) { --d: 260ms; }
+  .pluma:nth-child(1), .pluma:nth-child(5) { --d: 420ms; }
+
+  /* Palabras que brotan como tallos. */
+  .brota > span {
+    display: inline-block;
+    animation: brotar 900ms var(--ease-out) backwards;
+    animation-delay: calc(var(--retraso, 0ms) + var(--i, 0) * 70ms + 150ms);
+  }
+
+  .entra > * {
+    animation: subir 800ms var(--ease-out) calc(var(--retraso, 0ms) + var(--d, 0ms)) backwards;
+  }
+  .entra > *:nth-child(2) { --d: 90ms; }
+  .entra > *:nth-child(3) { --d: 180ms; }
+  .entra > *:nth-child(4) { --d: 270ms; }
+
+  /* Intro: el ramo del logo crece desde el cono y el telón sube hacia el hero. Solo la primera vez. */
+  html[data-intro] {
+    --retraso: 1250ms;
+  }
+  html[data-intro] .intro {
+    display: grid;
+    animation: telon-sube 750ms var(--ease-in-out) 1150ms forwards;
+  }
+  html[data-intro] .intro-ramo {
+    animation: crecer 1000ms var(--ease-out) 80ms both;
+  }
+  html[data-intro] .intro-nombre > span {
+    animation: brotar 700ms var(--ease-out) both;
+    animation-delay: calc(450ms + var(--i, 0) * 45ms);
+  }
+
+  /* Destinos que aterrizan con un pulso. */
+  .js .destino {
+    opacity: 0;
+    translate: 0 6px;
+    transition: opacity 400ms var(--ease-out), translate 400ms var(--ease-out);
+  }
+  .js .destino.aterrizo {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .destino-pulso {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  .destino.aterrizo .destino-pulso {
+    animation: pulso 1100ms var(--ease-out) 1;
+  }
+
+  /* Postales: un mazo que se reparte cuando aterriza el último vuelo. */
+  @media (min-width: 640px) {
+    .postales > li {
+      transition: transform 1000ms var(--ease-out), opacity 600ms var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 90ms);
+    }
+    .js section[data-aterrizado='false'] .postales > li {
+      transform: translateX(calc((1.5 - var(--i, 0)) * (100% + 1rem))) rotate(calc((var(--i, 0) - 1.5) * 4deg));
+      opacity: 0.9;
+    }
+    .js section[data-aterrizado='false'] .postales > li:not(:last-child) {
+      opacity: 0.55;
+    }
+  }
+
+  /* Bouquets: inclinación con profundidad y giro de etiqueta. */
+  .bq-giro {
+    transition: transform 700ms var(--ease-out);
+  }
+  .bq-escena:hover .bq-giro:not(.bq-vuelta) {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition-duration: 200ms;
+  }
+  .bq-escena:hover .bq-ramo {
+    transform: translateZ(40px) scale(1.04);
+  }
+  .bq-ramo {
+    transition: transform 500ms var(--ease-out);
+  }
+
+
+  @supports (animation-timeline: view()) {
+    .revela,
+    .revela-hijos > * {
+      animation: subir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+    .revela-hijos > *:nth-child(2) { animation-range: entry 6% entry 44%; }
+    .revela-hijos > *:nth-child(3) { animation-range: entry 12% entry 50%; }
+    .revela-hijos > *:nth-child(4) { animation-range: entry 18% entry 56%; }
+    .revela-hijos > *:nth-child(5) { animation-range: entry 24% entry 62%; }
+    .revela-hijos > *:nth-child(6) { animation-range: entry 30% entry 68%; }
+
+    /* Fotos que se abren desde un círculo, como un botón que florece. */
+    .florece {
+      animation: florecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    .dibuja {
+      animation: dibujar linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 50%;
+    }
+
+    /* Al bajar, el ala se pliega un poco: la valkiria toma vuelo. */
+    .ala-vuelo {
+      animation: tomar-vuelo linear both;
+      animation-timeline: scroll(root);
+      animation-range: 10vh 95vh;
+    }
+    /* Las plumas se cierran hacia el centro: el ala se pliega para volar. */
+    .pluma {
+      animation:
+        plegar linear both,
+        desplegar 1300ms var(--ease-out) calc(var(--retraso, 0ms) + var(--d)) backwards;
+      animation-timeline: scroll(root), auto;
+      animation-range: 8vh 80vh, normal;
+    }
+
+    .cabecera-scroll {
+      animation: cabecera linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 140px;
+    }
+  }
+
+  /* Escritorio: las temporadas avanzan de lado con el scroll vertical. */
+  @media (min-width: 1024px) {
+    @supports (animation-timeline: view()) {
+      .temporadas {
+        view-timeline-name: --temporadas;
+        height: 320vh;
+      }
+      .temporadas-fijo {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .temporadas-pista {
+        overflow: visible;
+        scroll-snap-type: none;
+        width: max-content;
+        padding-inline: max(2rem, calc((100vw - 74rem) / 2));
+        animation: deslizar linear both;
+        animation-timeline: --temporadas;
+        animation-range: contain 0% contain 100%;
+      }
+      .temporadas-barra {
+        animation: dibujar linear both;
+        animation-timeline: --temporadas;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+}
+
+@keyframes desplegar {
+  from {
+    rotate: 0deg;
+    opacity: 0;
+    translate: 0 40px;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes brotar {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotate(4deg);
+    filter: blur(4px);
+  }
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+@keyframes florecer {
+  from {
+    clip-path: circle(14% at 50% 60%);
+    scale: 1.1;
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+    scale: 1;
+  }
+}
+@keyframes dibujar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes tomar-vuelo {
+  to {
+    transform: translateY(-6%) scale(0.94) rotate(-3deg);
+  }
+}
+@keyframes deslizar {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+@keyframes cabecera {
+  from {
+    background: rgb(251 246 239 / 0);
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+  }
+}
+
+/* ================= Segunda pasada: "Vuelo cinematográfico" ================= */
+
+html {
+  scrollbar-color: var(--musgo) var(--lino);
+}
+body {
+  caret-color: var(--rosa);
+}
+
+/* Intro (oculta por defecto; un script en <head> la activa solo la primera vez en el inicio). */
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  place-items: center;
+  align-content: center;
+  gap: 1.25rem;
+  background: var(--crema);
+  clip-path: inset(0 0 0 0);
+}
+.intro-nombre {
+  display: flex;
+  gap: 0.18em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.08em;
+  color: var(--tinta);
+}
+
+/* Tablero de aeropuerto */
+.tablero {
+  display: inline-flex;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tablero-celda {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.05em;
+  padding: 0.18em 0.08em;
+  border-radius: 0.3em;
+  background: var(--bosque);
+  color: var(--crema);
+  line-height: 1;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08), inset 0 0.5em 0 rgb(255 255 255 / 0.04);
+  transform-origin: 50% 50%;
+}
+.tablero-claro .tablero-celda {
+  background: rgb(251 246 239 / 0.12);
+  color: var(--crema);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tablero-celda {
+    animation: voltear 140ms var(--ease-out);
+  }
+}
+
+/* Tarjeta de bouquet que gira (las dos caras ocupan la misma celda) */
+.bq-escena {
+  perspective: 1100px;
+}
+.bq-giro {
+  display: grid;
+  transform-style: preserve-3d;
+  height: 100%;
+}
+.bq-cara {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.bq-reverso {
+  transform: rotateY(180deg);
+}
+.bq-vuelta {
+  transform: rotateY(180deg);
+}
+.bq-foto {
+  transform-style: preserve-3d;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Sin giro: las caras se cruzan con un fundido. */
+  .bq-giro, .bq-vuelta, .bq-reverso {
+    transform: none !important;
+  }
+  .bq-cara {
+    backface-visibility: visible;
+    transition: opacity 250ms ease;
+  }
+  .bq-reverso { opacity: 0; pointer-events: none; }
+  .bq-vuelta .bq-reverso { opacity: 1; pointer-events: auto; }
+  .bq-vuelta .bq-cara:not(.bq-reverso) { opacity: 0; pointer-events: none; }
+}
+
+/* El color de cada temporada pinta su sección mientras pasan las tarjetas. */
+@property --fondo-temp {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f1e8dc;
+}
+.temporadas {
+  background: var(--fondo-temp);
+}
+
+@keyframes plegar {
+  to {
+    rotate: 0deg;
+    translate: 0 -8%;
+  }
+}
+@keyframes crecer {
+  from {
+    clip-path: inset(100% 0 0 0);
+    translate: 0 14px;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+@keyframes telon-sube {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes pulso {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 3.4;
+  }
+}
+@keyframes voltear {
+  from {
+    transform: rotateX(-80deg);
+    filter: brightness(0.75);
+  }
+}
+
+/* Nombres del mapa: más grandes en celular (el SVG se encoge con la pantalla). */
+.mapa-pais { font: 700 15px var(--font-body); }
+.mapa-ciudad { font: 500 11px var(--font-body); }
+.mapa-origen { font: 700 16px var(--font-body); }
+@media (max-width: 639px) {
+  .mapa-pais { font-size: 24px; }
+  .mapa-ciudad { display: none; }
+  .mapa-origen { font-size: 24px; }
+}
+
+/* Foto de bouquet ampliada (diálogo nativo). */
+.bq-dialogo {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+.bq-dialogo::backdrop {
+  background: rgb(15 58 46 / 0.55);
+  backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bq-dialogo[open] {
+    animation: zoom-entra 380ms var(--ease-out);
+  }
+  .bq-dialogo[open]::backdrop {
+    animation: fundido 300ms ease-out;
+  }
+}
+@keyframes zoom-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+}
+@keyframes fundido {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Mi pedido: panel lateral (diálogo nativo) y pastilla flotante. */
+.pedido-panel {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: min(100vw, 28rem);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 2rem 0 0 2rem;
+  overflow: hidden;
+  box-shadow: -30px 0 60px -30px rgb(15 58 46 / 0.45);
+}
+@media (max-width: 479px) {
+  .pedido-panel { border-radius: 0; }
+}
+.pedido-panel::backdrop {
+  background: rgb(15 58 46 / 0.45);
+  backdrop-filter: blur(4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pedido-panel[open] {
+    animation: panel-entra 420ms var(--ease-out);
+  }
+  .pedido-panel[open]::backdrop {
+    animation: fundido 300ms ease-out;
+  }
+  .pedido-pastilla {
+    animation: pastilla-entra 500ms var(--ease-out);
+  }
+}
+@keyframes panel-entra {
+  from { transform: translateX(100%); }
+}
+@keyframes pastilla-entra {
+  from { opacity: 0; transform: translateY(20px) scale(0.9); }
+}
+
+/* Preguntas frecuentes: el <details> se abre con altura animada donde el navegador lo soporta. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  .pregunta::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 420ms var(--ease-out), content-visibility 420ms allow-discrete;
+  }
+  .pregunta[open]::details-content { block-size: auto; }
+}
+
+/* Ruta de vuelo: el mapa se queda fijo mientras se dibujan los 4 vuelos. */
+.vuelo-pista {
+  height: 240svh;
+}
+.vuelo-fijo {
+  position: sticky;
+  /* Centrado en celular: mapa + tablero miden cerca de 26rem a lo ancho de un teléfono. */
+  top: max(calc(var(--header-h) + 0.75rem), calc((100svh - 26rem) / 2 + var(--header-h) / 2));
+}
+@media (min-width: 1024px) {
+  .vuelo-pista {
+    height: 220svh;
+  }
+  .vuelo-fijo {
+    /* Centrado vertical: mapa + tablero miden cerca de 44rem. */
+    top: max(calc(var(--header-h) + 1rem), calc((100svh - 44rem) / 2 + var(--header-h) / 2));
+  }
+  .vuelo-texto {
+    position: sticky;
+    top: 32svh;
+    align-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Sin animación no hace falta el recorrido largo. */
+  .vuelo-pista { height: auto; }
+  .vuelo-fijo, .vuelo-texto { position: static; }
+}
+
+/* Espectro de rosas: dos filas que se deslizan con el scroll (y solas si no hay scroll-timeline). */
+@media (prefers-reduced-motion: no-preference) {
+  .espectro-fila { animation: espectro 60s linear infinite; }
+  .espectro-inversa { animation-direction: reverse; }
+  @supports (animation-timeline: view()) {
+    .espectro-fila {
+      animation: espectro-scroll linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .espectro-inversa { animation-name: espectro-scroll-inv; }
+  }
+}
+@keyframes espectro { to { transform: translateX(-50%); } }
+@keyframes espectro-scroll { from { transform: translateX(0); } to { transform: translateX(-28%); } }
+@keyframes espectro-scroll-inv { from { transform: translateX(-28%); } to { transform: translateX(0); } }

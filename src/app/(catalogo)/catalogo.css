@@ -1,0 +1,58 @@
+/* Catálogo para imprimir en A4 vertical (scripts/generar-catalogo.py lo convierte en PDF). */
+@page {
+  size: A4;
+  margin: 0;
+}
+.catalogo-body {
+  background: #d9d4cc;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.hoja {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 8mm;
+  overflow: hidden;
+  background: var(--crema);
+  padding: 16mm 15mm;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+.hoja:last-child {
+  break-after: auto;
+}
+@media print {
+  .catalogo-body {
+    background: none;
+  }
+  .hoja {
+    margin: 0;
+  }
+}
+.hoja-bosque {
+  background: var(--bosque);
+  color: var(--crema);
+}
+.hoja-titulo {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 30pt;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--bosque);
+}
+.hoja-bosque .hoja-titulo {
+  color: var(--crema);
+}
+.hoja-pie {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  color: var(--piedra);
+  padding-top: 6mm;
+}
+.hoja-bosque .hoja-pie {
+  color: rgb(251 246 239 / 0.6);
+}

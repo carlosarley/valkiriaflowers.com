@@ -1,0 +1,46 @@
+name: Build & Deploy to Hostinger
+
+on:
+  push:
+    branches: [master]
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: master
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Deploy dist/ to deploy branch
+        # Keeps the branch history: Hostinger updates with a plain `git pull`.
+        run: |
+          git fetch origin deploy
+          git worktree add --detach "$RUNNER_TEMP/deploy" FETCH_HEAD
+          cd "$RUNNER_TEMP/deploy"
+          git rm -rqf .
+          cp -a "$GITHUB_WORKSPACE/dist/." .
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "deploy: ${{ github.sha }}"
+          git push origin HEAD:deploy

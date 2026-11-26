@@ -1,0 +1,15 @@
+node_modules
+dist
+.next
+out
+*.tsbuildinfo
+.env*
+valkiriaflowers-sitio.zip
+/Cat*.pdf
+logo-valkiria-original.jpeg
+preview
+PREGUNTAS-PARA-EL-CLIENTE.md
+GUIA-GOOGLE.md
+README.md
+/_Cat*.pdf
+/variedades*.pdf
