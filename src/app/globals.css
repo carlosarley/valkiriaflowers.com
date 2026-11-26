@@ -482,6 +482,21 @@
       animation-timeline: scroll(root), auto;
       animation-range: 8vh 80vh, normal;
     }
+    /* Celular y tableta: el ala queda debajo del texto, así que con el scroll de la
+       página ya llegaba cerrada. Aquí se abre al entrar en pantalla y solo se pliega
+       cuando sale por arriba. */
+    @media (max-width: 1023px) {
+      .ala-vuelo {
+        animation: none;
+      }
+      .pluma {
+        animation:
+          desplegar linear both,
+          plegar linear both;
+        animation-timeline: view(), view();
+        animation-range: entry 0% cover 40%, exit 0% exit 100%;
+      }
+    }
 
     .cabecera-scroll {
       animation: cabecera linear both;

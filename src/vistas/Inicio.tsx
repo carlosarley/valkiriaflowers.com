@@ -41,7 +41,7 @@ export default function Inicio({ l }: { l: Lang }) {
   return (
     <>
       {/* ---------- Portada: el ala se despliega ---------- */}
-      <section className="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+2.5rem)] lg:pb-24 lg:pt-[calc(var(--header-h)+4rem)]">
+      <section className="relative overflow-clip pb-16 pt-[calc(var(--header-h)+2.5rem)] lg:pb-24 lg:pt-[calc(var(--header-h)+4rem)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-40 top-0 size-[52rem] rounded-full bg-[radial-gradient(circle,rgb(207_224_210/0.9),transparent_62%)]"
